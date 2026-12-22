@@ -22,8 +22,11 @@ function define(key,repo,title,category,description,note,init){workbenches[key]=
 function boot(){
 const key=new URLSearchParams(location.search).get('project')||document.body.dataset.project||'assets';
 const app=workbenches[key];if(!app){$('title').textContent='Project not found';return}
+document.body.dataset.experience=key;
+const steps={assets:['Register','Assign','Maintain'],shop:['Browse','Add to basket','Receipt'],restaurant:['Choose dishes','Build order','Review receipt'],health:['Choose service','Select slot','Reserve'],pdf:['Load text','Find evidence','Export'],offline:['Import local text','Search','Inspect sources'],tender:['Review clauses','Find evidence','Export'],ollama:['Retrieval','Source excerpts','Grounded prompt'],vision:['Sample evidence','Inspect image','Analyze pixels'],metro:['Choose stations','Calculate shortest route','Export itinerary'],space:['Filter planets','Compare values','Export'],trends:['Explore technologies','Track progress','Export roadmap'],yaml:['Enter records','Validate schema','Export'],devops:['Build request','Execute','Inspect trace'],fastapi:['Configure method','Validate JSON','Inspect contract'],tests:['Define case','Run assertions','Review results'],docker:['Configure runtime','Generate file','Simulate lifecycle'],bakery:['Queue order','Check stock','Fulfill'],dsa:['Enter input','Sort vowels','Inspect trace']};
+const intro=steps[key]||[];if(!['assets','shop','restaurant','health','bakery','space'].includes(key))$('heroVisual').innerHTML='<div class="flow-visual">'+intro.map((label,i)=>'<div><span class="flow-node">'+(i+1)+'</span><strong>'+esc(label)+'</strong></div>').join('')+'</div>';
 $('title').textContent=app.title;$('category').textContent=app.category;$('intro').textContent=app.description;$('note').textContent=app.note;$('source').href='https://github.com/Smriti2303/'+app.repo;document.title=app.title+' | Smriti Mahajan';
-function reset(){say('');app.init(key)}
+function reset(){say('');app.init(key);document.querySelectorAll('.lab-panel').forEach((p,i)=>{p.style.animationDelay=(i*45)+'ms'})}
 on('reset',reset);on('theme',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'});reset()
 }
 document.addEventListener('DOMContentLoaded',boot);
