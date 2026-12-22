@@ -1,3 +1,9 @@
+## Interactive portfolio demo
+
+[**Evidence viewer — open in browser**](https://smriti2303.github.io/smriti-portfolio/demos/lab/?project=vision)
+
+View existing public sample inference evidence; no new inference or camera access. [View the complete project library](https://smriti2303.github.io/smriti-portfolio/#all).
+
 # Prompt-Based ("Self-Detecting") Object Detection — Starter Kit
 
 This is a tested, working starting point for the part of your project where a camera can
