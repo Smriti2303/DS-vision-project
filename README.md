@@ -8,6 +8,18 @@ Existing public detection samples, local image upload, brightness, contrast, his
 
 **Scope:** Pixel diagnostics are not semantic detection; YOLO inference requires original local model.
 
+## Engineering review: from image to camera
+
+| Stage | Evidence to inspect |
+| --- | --- |
+| Browser workbench | Upload an image and inspect the brightness, contrast and histogram calculations; sample detections are reference evidence, not predictions from the uploaded image. |
+| `1_test_on_image.py` | Local-model inference on a static test image. |
+| `2_webcam_live.py` | Local camera capture and frame processing. |
+| `3_rtsp_stream.py` | Authorized RTSP-stream input, after independent stream validation. |
+| `4_prompt_dashboard.py` | Streamlit prompt and detection workflow. |
+
+Evaluate detection quality separately from pixel quality. The public workbench can be exercised without a model download or camera credentials; actual inference depends on the original local dependencies and authorized video source.
+
 ## Visual preview
 
 [![Actual tested application interface](https://raw.githubusercontent.com/Smriti2303/smriti-portfolio/main/demos/lab/screenshots/vision.jpg)](https://smriti2303.github.io/smriti-portfolio/demos/lab/?project=vision)
